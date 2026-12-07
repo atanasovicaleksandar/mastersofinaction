@@ -96,6 +96,49 @@ async function loadVideos() {
 }
 
 
+async function loadBandHistory() {
+  const historyContainer = document.querySelector("#band-history");
+
+  try {
+    const response = await fetch("content/histories.json");
+
+    if (!response.ok) {
+      throw new Error("Could not load histories.json");
+    }
+
+    const histories = await response.json();
+
+    if (!histories.length) {
+      historyContainer.innerHTML = "";
+      return;
+    }
+
+    const history = histories[
+      Math.floor(Math.random() * histories.length)
+    ];
+
+    historyContainer.innerHTML = "";
+
+    const title = document.createElement("h2");
+    title.textContent = history.title;
+
+    const paragraph = document.createElement("p");
+    paragraph.className = "intro";
+    paragraph.textContent = history.text;
+
+    historyContainer.append(title, paragraph);
+
+  } catch (error) {
+    console.error(error);
+    historyContainer.innerHTML =
+      '<p class="empty-state">Band history unavailable.</p>';
+  }
+}
+
+loadBandHistory();
+
+
+
 // INITIALISE
 loadDemos();
 loadVideos();
