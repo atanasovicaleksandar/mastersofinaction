@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#709b7b">
+  <meta name="description" content="Masters of Inaction — music, demos, albums and archive.">
+  <title>Masters of Inaction</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Masters of Inaction home">MASTERS OF INACTION</a>
+    <nav aria-label="Main navigation">
+      <a href="#bio">Bio</a>
+      <a href="#demos">Demos</a>
+      <a href="#album">Album</a>
+      <a href="#archive">Archive</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Masters of Inaction">
+      <img class="hero-art" src="assets/masters-of-inaction-logo.webp" alt="Masters of Inaction artwork: black silhouettes on a muted green background">
+      <p class="hero-note">A band. A noise. An occasional appearance.</p>
+    </section>
+
+    <section class="content-section" id="bio">
+      <p class="eyebrow">01 / Who we are</p>
+      <h1>Bio</h1>
+      <p class="intro">Masters of Inaction are [add your band bio here].</p>
+      <p class="muted">Replace this text with a few lines about the band, where you're from, and what you sound like.</p>
+    </section>
+
+    <section class="content-section" id="demos">
+      <p class="eyebrow">02 / Works in progress</p>
+      <h2>Demos</h2>
+      <p class="muted">A place for rough versions, sketches and things that might become songs.</p>
+      <div class="audio-area">
+        <label class="file-picker" for="audio-files">＋ Add audio files</label>
+        <input id="audio-files" type="file" accept="audio/*" multiple>
+        <p class="hint">Choose audio files from your device to listen here. They are not uploaded or saved to the website.</p>
+        <div id="audio-list" class="audio-list" aria-live="polite">
+          <p class="empty-state">No demos loaded yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="album">
+      <p class="eyebrow">03 / The record</p>
+      <h2>Album</h2>
+      <div class="album-layout">
+        <div class="album-cover" aria-hidden="true"><span>MOI</span><small>LP / 01</small></div>
+        <div>
+          <h3>Album title goes here</h3>
+          <p class="muted">Add a short description, release date, credits or track listing here.</p>
+          <p class="hint">You can add audio files to the repository later and place normal audio players here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="archive">
+      <p class="eyebrow">04 / Other transmissions</p>
+      <h2>Archive</h2>
+      <p class="muted">Live recordings, videos, old flyers and assorted documents.</p>
+      <div class="video-form">
+        <label for="youtube-url">Add a YouTube video</label>
+        <div class="video-controls">
+          <input id="youtube-url" type="url" placeholder="Paste a YouTube link…" autocomplete="url">
+          <button id="add-video" type="button">Embed</button>
+        </div>
+        <p class="hint">The video appears on this page for your current visit. To make it permanent, add its embed code in index.html.</p>
+      </div>
+      <div id="video-list" class="video-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>MASTERS OF INACTION</span>
+    <span>© <span id="year"></span></span>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
